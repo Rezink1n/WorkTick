@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Time Tracker</title>
+</head>
+<body>
+
+  <h1>Mi Proyecto</h1>
+
+  <button onclick="startTask()">Start</button>
+  <button onclick="stopTask()">Stop</button>
+
+  <p id="status">Parado</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <script>
+    // Aquí irá tu lógica
+    const supabaseUrl = "https://kkxfyuzqokxikwpnmnlr.supabase.co"
+    const supabaseKey = "sb_publishable_YeS_1Z12wJDfP0MpsAomlQ_c8vNbJwc"
+
+    const supabase = supabase.createClient(supabaseUrl, supabaseKey)
+
+    let currentSessionId = null
+
+async function startTask() {
+  const { data, error } = await supabase
+    .from('sessions')
+    .insert({
+      task_id: "ID_DE_TU_TAREA",
+      start_time: new Date()
+    })
+    .select()
+    .single()
+
+  currentSessionId = data.id
+
+  document.getElementById("status").innerText = "En progreso..."
+}
+
+async function stopTask() {
+  const end = new Date()
+
+  const { data } = await supabase
+    .from('sessions')
+    .select('*')
+    .eq('id', currentSessionId)
+    .single()
+
+  const duration = (end - new Date(data.start_time)) / 1000
+
+  await supabase
+    .from('sessions')
+    .update({
+      end_time: end,
+      duration
+    })
+    .eq('id', currentSessionId)
+
+  document.getElementById("status").innerText = "Parado"
+}
+
+  </script>
+
+</body>
+</html>
