@@ -19,6 +19,7 @@
     --muted: #6868a0;
     --danger: #f76a6a;
     --success: #6af7a0;
+    --done: #f7c86a;
     --mono: 'DM Mono', monospace;
     --sans: 'Syne', sans-serif;
   }
@@ -26,6 +27,8 @@
   body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; overflow-x: hidden; }
   body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 60% 40% at 80% 10%, rgba(124,106,247,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 10% 80%, rgba(106,247,200,0.08) 0%, transparent 60%); pointer-events: none; z-index: 0; }
   .app { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 16px; }
+
+  /* ── Header ── */
   header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
   .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -1px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .logo span { font-weight: 300; font-size: 0.85rem; -webkit-text-fill-color: var(--muted); margin-left: 4px; }
@@ -38,6 +41,8 @@
   .sync-dot.err { background: var(--danger); }
   .sync-dot.loading { background: var(--accent); animation: blink 1s infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── Active banner ── */
   #active-banner { display: none; background: linear-gradient(135deg, rgba(124,106,247,0.2), rgba(106,247,200,0.1)); border: 1px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; align-items: center; gap: 12px; animation: pulse-border 2s ease-in-out infinite; }
   #active-banner.visible { display: flex; }
   @keyframes pulse-border { 0%,100%{border-color:var(--accent);box-shadow:0 0 0 0 rgba(124,106,247,0.3)} 50%{border-color:var(--accent3);box-shadow:0 0 16px rgba(124,106,247,0.2)} }
@@ -47,15 +52,21 @@
   .banner-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
   .banner-name { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .banner-time { font-family: var(--mono); font-size: 1.4rem; font-weight: 500; color: var(--accent3); flex-shrink: 0; }
+
+  /* ── Tabs ── */
   .tabs { display: flex; gap: 4px; margin-bottom: 24px; background: var(--surface); border-radius: 12px; padding: 4px; }
   .tab { flex: 1; padding: 10px; border: none; background: transparent; color: var(--muted); font-family: var(--sans); font-size: 0.85rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.2s; text-align: center; }
   .tab.active { background: var(--surface2); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
   .tab:hover:not(.active) { color: var(--text); }
+
+  /* ── Views ── */
   .view { display: none; }
   .view.active { display: block; animation: fadeIn 0.3s ease; }
   @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
   .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .section-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+
+  /* ── Buttons ── */
   .btn { border: none; cursor: pointer; font-family: var(--sans); font-weight: 700; border-radius: 8px; transition: all 0.18s; display: inline-flex; align-items: center; gap: 6px; }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-primary { background: var(--accent); color: #fff; padding: 9px 16px; font-size: 0.82rem; }
@@ -68,6 +79,11 @@
   .btn-start:hover:not(:disabled) { background: rgba(106,247,160,0.25); }
   .btn-stop { background: rgba(247,106,106,0.15); color: var(--danger); border: 1px solid rgba(247,106,106,0.3); padding: 7px 14px; font-size: 0.82rem; animation: pulse-stop 1.5s ease-in-out infinite; }
   @keyframes pulse-stop { 0%,100%{box-shadow:0 0 0 0 rgba(247,106,106,0.3)} 50%{box-shadow:0 0 0 5px rgba(247,106,106,0)} }
+  /* ✅ Complete button */
+  .btn-complete { background: rgba(247,200,106,0.13); color: var(--done); border: 1px solid rgba(247,200,106,0.3); padding: 6px 10px; font-size: 0.78rem; }
+  .btn-complete:hover:not(:disabled) { background: rgba(247,200,106,0.25); }
+
+  /* ── Cards ── */
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 12px; transition: border-color 0.2s; }
   .card:hover { border-color: var(--muted); }
   .card.active-project { border-color: var(--accent); }
@@ -79,15 +95,36 @@
   .progress-bar { flex: 1; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; }
   .progress-label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+
+  /* ── Task items ── */
   .task-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .task-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+  .task-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
   .task-item.running { border-color: var(--accent3); background: rgba(106,247,200,0.05); }
+  .task-item.completed-task { opacity: 0.6; border-style: dashed; }
   .task-info { flex: 1; min-width: 0; }
   .task-name { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task-name.done { text-decoration: line-through; color: var(--muted); }
   .task-time { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
   .task-time.running-time { color: var(--accent3); }
-  .task-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .task-actions { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
+
+  /* ── Completed badge ── */
+  .done-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--done); background: rgba(247,200,106,0.1); border: 1px solid rgba(247,200,106,0.25); border-radius: 20px; padding: 2px 8px; margin-top: 3px; }
+
+  /* ── Collapsible completed section ── */
+  .completed-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px 0 6px; border-top: 1px solid var(--border); margin-top: 12px; user-select: none; }
+  .completed-toggle:hover .completed-toggle-label { color: var(--text); }
+  .completed-toggle-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); flex: 1; }
+  .completed-toggle-count { font-family: var(--mono); font-size: 0.7rem; color: var(--done); background: rgba(247,200,106,0.1); border: 1px solid rgba(247,200,106,0.2); border-radius: 20px; padding: 1px 8px; }
+  .completed-toggle-arrow { font-size: 0.7rem; color: var(--muted); transition: transform 0.25s; }
+  .completed-toggle-arrow.open { transform: rotate(90deg); }
+  .completed-tasks-list { overflow: hidden; max-height: 0; transition: max-height 0.35s ease; }
+  .completed-tasks-list.open { max-height: 2000px; }
+
+  /* ── Color dot ── */
   .color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+  /* ── Modal ── */
   .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
   .modal-overlay.visible { display: flex; }
   .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; width: 100%; max-width: 440px; animation: slideUp 0.25s ease; }
@@ -104,36 +141,60 @@
   .color-option:hover { transform: scale(1.15); }
   .color-option.selected { border-color: var(--text); transform: scale(1.1); }
   .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+  /* ── Reports ── */
   .report-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 12px; }
   .report-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
   .report-title { font-size: 0.95rem; font-weight: 700; }
   .report-total { font-family: var(--mono); font-size: 1.1rem; color: var(--accent3); font-weight: 500; }
   .report-task-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
   .report-task-name { flex: 1; font-size: 0.85rem; color: var(--muted); }
+  .report-task-name.done { text-decoration: line-through; opacity: 0.6; }
   .report-task-time { font-family: var(--mono); font-size: 0.82rem; }
+  .report-task-badge { font-size: 0.6rem; color: var(--done); background: rgba(247,200,106,0.12); border: 1px solid rgba(247,200,106,0.2); border-radius: 20px; padding: 1px 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; }
+
+  /* Collapsible in reports */
+  .report-completed-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px 0 4px; border-top: 1px solid var(--border); margin-top: 8px; user-select: none; }
+  .report-completed-toggle:hover span { color: var(--text); }
+  .report-completed-toggle span { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); flex: 1; transition: color 0.2s; }
+  .report-completed-toggle .rct-count { font-family: var(--mono); font-size: 0.68rem; color: var(--done); background: rgba(247,200,106,0.1); border: 1px solid rgba(247,200,106,0.2); border-radius: 20px; padding: 1px 8px; }
+  .report-completed-toggle .rct-arrow { font-size: 0.7rem; color: var(--muted); transition: transform 0.25s; }
+  .report-completed-toggle .rct-arrow.open { transform: rotate(90deg); }
+  .report-completed-body { overflow: hidden; max-height: 0; transition: max-height 0.35s ease; }
+  .report-completed-body.open { max-height: 2000px; }
+
+  /* ── Stats ── */
   .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
   .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
   .stat-value { font-family: var(--mono); font-size: 1.2rem; font-weight: 500; color: var(--accent); margin-bottom: 3px; }
   .stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+
+  /* ── Empty / Loading ── */
   .empty { text-align: center; padding: 48px 24px; color: var(--muted); }
   .empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: 0.5; }
   .empty-text { font-size: 0.9rem; line-height: 1.6; }
-  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 20px; font-size: 0.85rem; font-weight: 600; transition: transform 0.3s ease; z-index: 200; white-space: nowrap; }
+  .loading-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 40vh; gap: 16px; color: var(--muted); }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  /* ── Toast ── */
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 20px; font-size: 0.85rem; font-weight: 600; transition: transform 0.3s ease; z-index: 200; white-space: nowrap; max-width: 90vw; text-align: center; }
   #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── Logs ── */
   .log-entry { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
   .log-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .log-info { flex: 1; min-width: 0; }
   .log-name { font-size: 0.85rem; font-weight: 600; }
   .log-date { font-size: 0.72rem; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
   .log-duration { font-family: var(--mono); font-size: 0.9rem; color: var(--accent3); flex-shrink: 0; }
-  .loading-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 40vh; gap: 16px; color: var(--muted); }
-  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
-  @keyframes spin { to{transform:rotate(360deg)} }
+
   @media (max-width: 500px) {
     .stats-row { gap: 6px; }
     .stat-value { font-size: 1rem; }
     .card-header { flex-direction: column; }
     .card-actions { justify-content: flex-start; }
+    .task-actions { flex-wrap: wrap; }
   }
 </style>
 </head>
@@ -192,7 +253,7 @@
     </div>
     <div class="stats-row">
       <div class="stat-card"><div class="stat-value" id="stat-projects">—</div><div class="stat-label">Proyectos</div></div>
-      <div class="stat-card"><div class="stat-value" id="stat-tasks">—</div><div class="stat-label">Tareas</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-tasks">—</div><div class="stat-label">Tareas activas</div></div>
       <div class="stat-card"><div class="stat-value" id="stat-total">—</div><div class="stat-label">Total</div></div>
     </div>
     <div id="reports-list"></div>
@@ -226,13 +287,16 @@ let activeTimer = JSON.parse(localStorage.getItem('wt_active') || 'null');
 let timerInterval = null;
 let modalMode = null;
 let modalCtx = {};
+// Track which completed sections are open (by project id)
+let openCompleted = {};
 
+// ── Sync status ────────────────────────────────────────────────────────────────
 function setSyncStatus(state, label) {
   document.getElementById('sync-dot').className = 'sync-dot ' + state;
   document.getElementById('sync-label').textContent = label;
 }
 
-// ── INIT ──────────────────────────────────────────────────────────────────────
+// ── INIT ───────────────────────────────────────────────────────────────────────
 async function init() {
   setSyncStatus('loading', 'conectando...');
   try {
@@ -256,7 +320,7 @@ async function init() {
   }
 }
 
-// ── DB ────────────────────────────────────────────────────────────────────────
+// ── DB helpers ─────────────────────────────────────────────────────────────────
 async function createProject(name, description, color) {
   const { data, error } = await db.from('projects').insert({ name, description, color, total_seconds: 0 }).select('*, tasks(*)').single();
   if (error) throw error;
@@ -277,7 +341,7 @@ async function removeProject(id) {
 }
 
 async function createTask(projectId, name) {
-  const { data, error } = await db.from('tasks').insert({ project_id: projectId, name, seconds: 0 }).select().single();
+  const { data, error } = await db.from('tasks').insert({ project_id: projectId, name, seconds: 0, completed: false }).select().single();
   if (error) throw error;
   const proj = projects.find(p => p.id === projectId);
   if (proj) { if (!proj.tasks) proj.tasks = []; proj.tasks.push(data); }
@@ -293,10 +357,31 @@ async function updateTask(id, fields) {
 }
 
 async function removeTask(projectId, taskId) {
+  // Get task seconds before deleting to deduct from project total
+  const proj = projects.find(p => p.id === projectId);
+  const task = proj?.tasks?.find(t => t.id === taskId);
+  const taskSec = task?.seconds || 0;
+
   const { error } = await db.from('tasks').delete().eq('id', taskId);
   if (error) throw error;
-  const proj = projects.find(p => p.id === projectId);
+
+  // Deduct task time from project total
+  if (proj && taskSec > 0) {
+    const newTotal = Math.max(0, (proj.total_seconds || 0) - taskSec);
+    await updateProject(projectId, { total_seconds: newTotal });
+  }
+
   if (proj) proj.tasks = proj.tasks.filter(t => t.id !== taskId);
+}
+
+async function completeTask(projectId, taskId) {
+  // Stop timer if this task is running
+  if (activeTimer?.taskId === taskId) await stopActive(true);
+  await updateTask(taskId, { completed: true });
+}
+
+async function uncompleteTask(taskId) {
+  await updateTask(taskId, { completed: false });
 }
 
 async function saveSession(session) {
@@ -305,7 +390,7 @@ async function saveSession(session) {
   logs.unshift(data);
 }
 
-// ── TIMER ─────────────────────────────────────────────────────────────────────
+// ── Timer ──────────────────────────────────────────────────────────────────────
 function startTimerUI() {
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(() => { updateBanner(); renderProjects(); updateTodayTotal(); }, 1000);
@@ -330,7 +415,7 @@ async function startTask(projectId, taskId) {
   if (activeTimer) await stopActive(true);
   const proj = projects.find(p => p.id === projectId);
   const task = proj?.tasks?.find(t => t.id === taskId);
-  if (!proj || !task) return;
+  if (!proj || !task || task.completed) return;
   activeTimer = { projectId, taskId, projectName: proj.name, taskName: task.name, startMs: Date.now() };
   localStorage.setItem('wt_active', JSON.stringify(activeTimer));
   startTimerUI();
@@ -346,15 +431,13 @@ async function stopActive(silent = false) {
   if (elapsed >= 1) {
     const proj = projects.find(p => p.id === projectId);
     const task = proj?.tasks?.find(t => t.id === taskId);
-
-    // Update task + project seconds in DB
     await Promise.all([
       task ? updateTask(taskId, { seconds: (task.seconds || 0) + elapsed }) : Promise.resolve(),
       proj ? updateProject(projectId, { total_seconds: (proj.total_seconds || 0) + elapsed }) : Promise.resolve(),
       saveSession({
         project_id: projectId, task_id: taskId,
         project_name: projectName, task_name: taskName,
-        project_color: proj?.color || '#7c6af7',
+        project_color: (projects.find(p=>p.id===projectId))?.color || '#7c6af7',
         start_ms: startMs, end_ms: Date.now(), seconds: elapsed
       })
     ]).catch(e => console.error('Stop error:', e));
@@ -367,20 +450,25 @@ async function stopActive(silent = false) {
   if (!silent) showToast(`■ Parado · ${fmtSec(elapsed)}`);
 }
 
-// ── RENDER ────────────────────────────────────────────────────────────────────
+// ── RENDER PROJECTS ────────────────────────────────────────────────────────────
 function renderProjects() {
   const el = document.getElementById('projects-list');
   if (!projects.length) {
     el.innerHTML = `<div class="empty"><div class="empty-icon">📁</div><div class="empty-text">No hay proyectos aún.<br>Crea tu primer proyecto para empezar.</div></div>`;
     return;
   }
+
   el.innerHTML = projects.map(proj => {
-    const tasks = proj.tasks || [];
+    const allTasks = proj.tasks || [];
+    const activeTasks = allTasks.filter(t => !t.completed);
+    const completedTasks = allTasks.filter(t => t.completed);
     const activeTaskId = activeTimer?.projectId === proj.id ? activeTimer.taskId : null;
     let totalSec = proj.total_seconds || 0;
     if (activeTaskId) totalSec += Math.floor((Date.now() - activeTimer.startMs) / 1000);
+    const isOpen = openCompleted[proj.id];
 
-    const tasksHtml = tasks.map(task => {
+    // Active tasks HTML
+    const activeTasksHtml = activeTasks.map(task => {
       const isRunning = activeTaskId === task.id;
       const liveSec = isRunning
         ? (task.seconds || 0) + Math.floor((Date.now() - activeTimer.startMs) / 1000)
@@ -394,11 +482,38 @@ function renderProjects() {
           ${isRunning
             ? `<button class="btn btn-stop" onclick="stopActive()">■ Stop</button>`
             : `<button class="btn btn-start" onclick="startTask('${proj.id}','${task.id}')">▶ Start</button>`}
+          <button class="btn btn-complete" onclick="doCompleteTask('${proj.id}','${task.id}')" title="Marcar como completada">✔ Hecho</button>
           <button class="btn btn-ghost" onclick="openModal('editTask','${proj.id}','${task.id}')">✎</button>
-          <button class="btn btn-danger" onclick="deleteTask('${proj.id}','${task.id}')">✕</button>
+          <button class="btn btn-danger" onclick="doDeleteTask('${proj.id}','${task.id}')">✕</button>
         </div>
       </div>`;
     }).join('');
+
+    // Completed tasks HTML (collapsible)
+    const completedHtml = completedTasks.length ? `
+      <div class="completed-toggle" onclick="toggleCompleted('${proj.id}')">
+        <span class="completed-toggle-label">Tareas completadas</span>
+        <span class="completed-toggle-count">${completedTasks.length}</span>
+        <span class="completed-toggle-arrow ${isOpen ? 'open' : ''}">▶</span>
+      </div>
+      <div class="completed-tasks-list ${isOpen ? 'open' : ''}">
+        <div style="padding-top:8px;display:flex;flex-direction:column;gap:8px">
+          ${completedTasks.map(task => `
+            <div class="task-item completed-task">
+              <div class="task-info">
+                <div class="task-name done">${esc(task.name)}</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:3px">
+                  <div class="task-time">${fmtSec(task.seconds||0)}</div>
+                  <span class="done-badge">✔ Completada</span>
+                </div>
+              </div>
+              <div class="task-actions">
+                <button class="btn btn-ghost" style="font-size:0.72rem" onclick="doUncompleteTask('${proj.id}','${task.id}')" title="Reactivar">↩ Reactivar</button>
+                <button class="btn btn-danger" onclick="doDeleteTask('${proj.id}','${task.id}')">✕</button>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>` : '';
 
     return `<div class="card ${activeTaskId ? 'active-project' : ''}">
       <div class="card-header">
@@ -407,21 +522,28 @@ function renderProjects() {
           <div style="min-width:0">
             <div class="card-title">${esc(proj.name)}</div>
             ${proj.description ? `<div class="card-meta">${esc(proj.description)}</div>` : ''}
-            <div class="card-meta">${tasks.length} tarea${tasks.length !== 1 ? 's' : ''} · ${fmtHm(totalSec)}</div>
+            <div class="card-meta">${activeTasks.length} activa${activeTasks.length !== 1 ? 's' : ''}${completedTasks.length ? ` · ${completedTasks.length} completada${completedTasks.length !== 1 ? 's' : ''}` : ''} · ${fmtHm(totalSec)}</div>
           </div>
         </div>
         <div class="card-actions">
           <button class="btn btn-primary" onclick="openModal('task','${proj.id}')">+ Tarea</button>
           <button class="btn btn-ghost" onclick="openModal('editProject','${proj.id}')">✎</button>
-          <button class="btn btn-danger" onclick="deleteProject('${proj.id}')">✕</button>
+          <button class="btn btn-danger" onclick="doDeleteProject('${proj.id}')">✕</button>
         </div>
       </div>
       ${totalSec > 0 ? `<div class="progress-row"><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="progress-label">${fmtSec(totalSec)}</div></div>` : ''}
-      ${tasks.length ? `<div class="task-list">${tasksHtml}</div>` : ''}
+      ${activeTasks.length ? `<div class="task-list">${activeTasksHtml}</div>` : (allTasks.length === 0 ? '' : '')}
+      ${completedHtml}
     </div>`;
   }).join('');
 }
 
+function toggleCompleted(projectId) {
+  openCompleted[projectId] = !openCompleted[projectId];
+  renderProjects();
+}
+
+// ── RENDER LOGS ────────────────────────────────────────────────────────────────
 function renderLogs() {
   const el = document.getElementById('logs-list');
   if (!logs.length) {
@@ -441,8 +563,9 @@ function renderLogs() {
   }).join('');
 }
 
+// ── RENDER REPORTS ─────────────────────────────────────────────────────────────
 function renderReports() {
-  const totalTasks = projects.reduce((a,p) => a + (p.tasks?.length||0), 0);
+  const totalTasks = projects.reduce((a,p) => a + (p.tasks?.filter(t=>!t.completed).length||0), 0);
   let totalSecs = projects.reduce((a,p) => a + (p.total_seconds||0), 0);
   if (activeTimer) totalSecs += Math.floor((Date.now() - activeTimer.startMs) / 1000);
   document.getElementById('stat-projects').textContent = projects.length;
@@ -454,19 +577,55 @@ function renderReports() {
     el.innerHTML = `<div class="empty"><div class="empty-icon">📊</div><div class="empty-text">No hay datos aún.</div></div>`;
     return;
   }
-  el.innerHTML = projects.map(proj => {
+
+  el.innerHTML = projects.map((proj, pi) => {
     const secs = proj.total_seconds || 0;
-    const tasksHtml = (proj.tasks||[]).filter(t=>t.seconds>0).map(t =>
-      `<div class="report-task-row"><span class="report-task-name">${esc(t.name)}</span><span class="report-task-time">${fmtSec(t.seconds)}</span></div>`
+    const allTasks = proj.tasks || [];
+    const activeTasks = allTasks.filter(t => !t.completed && t.seconds > 0);
+    const completedTasks = allTasks.filter(t => t.completed);
+    const reportOpenKey = 'report_' + proj.id;
+    const isOpen = openCompleted[reportOpenKey];
+
+    const activeTasksHtml = activeTasks.map(t =>
+      `<div class="report-task-row">
+        <span class="report-task-name">${esc(t.name)}</span>
+        <span class="report-task-time">${fmtSec(t.seconds)}</span>
+      </div>`
     ).join('');
+
+    const completedTasksHtml = completedTasks.length ? `
+      <div class="report-completed-toggle" onclick="toggleReportCompleted('${proj.id}')">
+        <span>Tareas completadas</span>
+        <span class="rct-count">${completedTasks.length}</span>
+        <span class="rct-arrow ${isOpen ? 'open' : ''}">▶</span>
+      </div>
+      <div class="report-completed-body ${isOpen ? 'open' : ''}">
+        ${completedTasks.map(t => `
+          <div class="report-task-row">
+            <span class="report-task-name done">${esc(t.name)}</span>
+            <span class="report-task-badge">✔ hecho</span>
+            <span class="report-task-time" style="margin-left:8px">${fmtSec(t.seconds||0)}</span>
+          </div>`).join('')}
+      </div>` : '';
+
     return `<div class="report-card">
       <div class="report-header">
-        <div style="display:flex;align-items:center;gap:10px"><div class="color-dot" style="background:${proj.color}"></div><span class="report-title">${esc(proj.name)}</span></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="color-dot" style="background:${proj.color}"></div>
+          <span class="report-title">${esc(proj.name)}</span>
+        </div>
         <span class="report-total">${fmtSec(secs)}</span>
       </div>
-      ${tasksHtml || '<div style="font-size:0.78rem;color:var(--muted)">Sin sesiones registradas</div>'}
+      ${activeTasksHtml || (completedTasks.length === 0 ? '<div style="font-size:0.78rem;color:var(--muted)">Sin sesiones registradas</div>' : '')}
+      ${completedTasksHtml}
     </div>`;
   }).join('');
+}
+
+function toggleReportCompleted(projectId) {
+  const key = 'report_' + projectId;
+  openCompleted[key] = !openCompleted[key];
+  renderReports();
 }
 
 function renderAll() { renderProjects(); renderLogs(); renderReports(); updateTodayTotal(); }
@@ -478,7 +637,45 @@ function updateTodayTotal() {
   document.getElementById('today-total').textContent = fmtSec(total);
 }
 
-// ── MODAL ─────────────────────────────────────────────────────────────────────
+// ── Actions ────────────────────────────────────────────────────────────────────
+async function doCompleteTask(projectId, taskId) {
+  try {
+    await completeTask(projectId, taskId);
+    renderAll();
+    showToast('✔ Tarea completada');
+    setSyncStatus('ok', 'sincronizado');
+  } catch(e) { showToast('⚠ Error al completar'); console.error(e); }
+}
+
+async function doUncompleteTask(projectId, taskId) {
+  try {
+    await uncompleteTask(taskId);
+    renderAll();
+    showToast('↩ Tarea reactivada');
+    setSyncStatus('ok', 'sincronizado');
+  } catch(e) { showToast('⚠ Error al reactivar'); console.error(e); }
+}
+
+async function doDeleteProject(id) {
+  if (!confirm('¿Eliminar este proyecto y todas sus tareas?')) return;
+  if (activeTimer?.projectId === id) await stopActive(true);
+  try { await removeProject(id); renderAll(); showToast('🗑 Proyecto eliminado'); setSyncStatus('ok','sincronizado'); }
+  catch(e) { showToast('⚠ Error al eliminar'); setSyncStatus('err','error'); }
+}
+
+async function doDeleteTask(projectId, taskId) {
+  if (!confirm('¿Eliminar esta tarea? Su tiempo se descontará del proyecto.')) return;
+  if (activeTimer?.taskId === taskId) await stopActive(true);
+  try {
+    await removeTask(projectId, taskId);
+    renderAll();
+    showToast('🗑 Tarea eliminada · tiempo descontado');
+    setSyncStatus('ok','sincronizado');
+  }
+  catch(e) { showToast('⚠ Error al eliminar'); setSyncStatus('err','error'); console.error(e); }
+}
+
+// ── Modal ──────────────────────────────────────────────────────────────────────
 function openModal(mode, ...args) {
   modalMode = mode; modalCtx = {};
   const title = document.getElementById('modal-title');
@@ -554,20 +751,6 @@ function selectColor(el) {
   el.classList.add('selected');
 }
 
-async function deleteProject(id) {
-  if (!confirm('¿Eliminar este proyecto y todas sus tareas?')) return;
-  if (activeTimer?.projectId === id) await stopActive(true);
-  try { await removeProject(id); renderAll(); showToast('🗑 Proyecto eliminado'); setSyncStatus('ok','sincronizado'); }
-  catch(e) { showToast('⚠ Error al eliminar'); setSyncStatus('err','error'); }
-}
-
-async function deleteTask(projectId, taskId) {
-  if (!confirm('¿Eliminar esta tarea?')) return;
-  if (activeTimer?.taskId === taskId) await stopActive(true);
-  try { await removeTask(projectId, taskId); renderAll(); showToast('🗑 Tarea eliminada'); setSyncStatus('ok','sincronizado'); }
-  catch(e) { showToast('⚠ Error al eliminar'); setSyncStatus('err','error'); }
-}
-
 function showView(name, tabEl) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -576,6 +759,7 @@ function showView(name, tabEl) {
   renderAll();
 }
 
+// ── Utils ──────────────────────────────────────────────────────────────────────
 function fmtSec(s) { s=Math.max(0,s); return `${pad(Math.floor(s/3600))}:${pad(Math.floor((s%3600)/60))}:${pad(s%60)}`; }
 function fmtHm(s) { const h=Math.floor(s/3600),m=Math.floor((s%3600)/60); if(!h)return`${m}m`; if(!m)return`${h}h`; return`${h}h ${m}m`; }
 function pad(n) { return String(n).padStart(2,'0'); }
@@ -583,7 +767,7 @@ function esc(str) { return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  setTimeout(() => t.classList.remove('show'), 2800);
 }
 
 init();
